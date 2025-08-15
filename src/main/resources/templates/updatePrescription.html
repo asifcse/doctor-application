@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+<meta charset="ISO-8859-1">
+<title>Doctor Prescription App</title>
+
+<link rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align: center">Doctor Prescription App</h1>
+       
+        <h2>Update Prescription</h2>
+        <p style="float:right"><a th:href="@{/logOut}" class="btn btn-primary btn-sm mb-3" >Log Out</a> || <a th:href="@{/}" class="btn btn-primary " >GO to Home</a></p>
+        <form action="#" th:action="@{/save}" th:object="${prescription}" method="POST">
+            <!-- Add hidden form field to handle update -->
+            <input type="hidden" th:field="*{id}" />
+            <table  border="1" class = "table table-striped table-responsive-md">
+                <tr>
+                    <td>Enter Patient Name</td>
+                    <td><input type="text" th:field="*{patientName}"  class="form-control "></td>
+                </tr>
+                <tr>
+                    <td>Enter Patient Age</td>
+                    <td><input type="text" th:field="*{patientAge}"  class="form-control "></td>
+                </tr>
+                <tr>
+                    <td>Select Patient Gender</td>
+                    <td>
+                        <select th:field="*{patientGender}"  class="form-control" >
+                            <option value="" >Select</option>>
+                            <option 
+                                th:each="gn : ${gender}" th:text="${gn}" th:value="${gn}"
+                                th:selected="${gn == patientGender}">
+                                
+                            </option>
+                        </select >  
+                    </td>
+                </tr>
+                <tr>
+                    <td>Patient Diagnosis</td>
+                    <td>
+                         <textarea type="textarea" th:field="*{patientDiagnosis}"  class="form-control "></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Patient Medicine</td>
+                    <td>
+                         <textarea  th:field="*{patientMedicins}"  class="form-control "></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Patient Next Visit Date</td>
+                    <td>
+                         <input type="text" th:field="*{patientNextVisitDate}"  class="form-control ">
+                    </td>
+                </tr>
+                <input type="hidden"   th:field="*{createdDate}" th:value="*{createdDate}"  class="form-control ">
+            </table>
+            <button type="submit" class="btn btn-primary col-2">Update Prescription</button>
+        </form>
+        
+        <hr>
+        
+        <a th:href = "@{/}"> Back to Prescription List</a>
+    </div>
+</body>
+</html>

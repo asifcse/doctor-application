@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+<meta charset="ISO-8859-1">
+<title>Doctor Prescription App</title>
+<link rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+    integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
+    crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+
+        <h1 style="text-align: center">Doctor Prescription App</h1>
+        <p style="float:right"><a th:href="@{/logOut}" class="btn btn-primary btn-sm mb-3" >Log Out</a><a th:href="@{/}" class="btn btn-primary btn-sm mb-3" >GO to Home</a></p>
+        <a th:href="@{/createPrescription}" class="btn btn-primary btn-sm mb-3" >Create Prescription</a>
+        <table  border="1" class = "table table-striped table-responsive-md">
+            <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Gender</th>
+                  <th>Diagnosis</th>
+                  <th>Medicines</th>
+                  <th>Next Visit Date</th>
+                  <th>Created Date</th>
+                  <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="prescription:${prescriptionList}">
+                    <td th:text="${prescription.patientName}"></td>
+                     <td th:text="${prescription.patientAge}"></td>
+                     <td th:text="${prescription.patientGender}"></td>
+                     <td th:text="${prescription.patientDiagnosis}"></td>
+                     <td th:text="${prescription.patientMedicins}"></td>
+                     <td th:text="${prescription.patientNextVisitDate}"></td>
+                     <td th:text="${prescription.createdDate}"></td>
+                     <td> 
+                         <a th:href="@{/updatePrescription/{id}(id=${prescription.id})}" 
+                             class="btn btn-primary">Update</a>
+                             <a th:href="@{/deletePrescription/{id}(id=${prescription.id})}"
+                             class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+      </tbody>
+    </table>
+    </div>
+</body>
+</html>
